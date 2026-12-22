@@ -1,6 +1,5 @@
 import random
 
-
 excuses = [
     "I was on time, but at the wrong place.",
     "My cat fell asleep on my lap and I didn’t have the heart to move.",

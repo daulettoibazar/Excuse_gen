@@ -6,6 +6,7 @@ const historyDialog = document.querySelector("#history");
 const recent = document.querySelector("#recent");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let current = "";
+let excuses;
 let statusTimer;
 
 function showExcuse(text) {
@@ -29,18 +30,21 @@ generate.addEventListener("click", async () => {
   generate.disabled = true;
   clearTimeout(statusTimer);
   try {
-    const query = new URLSearchParams({ previous: current });
-    const response = await fetch(`/api/excuse?${query}`);
-    if (!response.ok) throw new Error("Could not generate excuse");
-    const { excuse } = await response.json();
-    showExcuse(excuse);
+    if (!excuses) {
+      const response = await fetch("./assets/excuses.json");
+      if (!response.ok) throw new Error("Could not load excuses");
+      excuses = await response.json();
+    }
+    const others = excuses.filter(text => text !== current);
+    const choices = others.length ? others : excuses;
+    showExcuse(choices[Math.floor(Math.random() * choices.length)]);
 
     const previous = Array.from(recent.children).find(item => item.textContent === current);
     const entry = previous || document.createElement("button");
     entry.textContent = current;
     recent.prepend(entry);
   } catch {
-    statusLine.textContent = "Run python3 server.py and open http://127.0.0.1:8000/";
+    statusLine.textContent = "Couldn’t load excuses. Please try again.";
   } finally {
     generate.disabled = false;
   }
