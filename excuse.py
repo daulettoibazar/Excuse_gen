@@ -7,11 +7,12 @@ excuses = [
     "I got stuck behind a very ambitious duck.",
     "I was helping my neighbor find his dog. We found him at my house.",
     "I set my alarm for 7. Apparently I had to specify which one.",
+    "I took a shortcut I remembered from a dream.",
 ]
 
 
 def get_excuse(ind: int) -> str:
-    if 0 <= ind <= len(excuses):
+    if 0 <= ind < len(excuses):
         return excuses[ind]
     return "No excuse found"
 
