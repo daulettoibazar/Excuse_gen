@@ -1,0 +1,35 @@
+name: Practice secrets and variables
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  practice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read configuration and check the dummy secret
+        env:
+          APP_ENV: ${{ vars.PRACTICE_ENV }}
+          DEMO_TOKEN: ${{ secrets.PRACTICE_TOKEN }}
+        shell: python
+        run: |
+          import os
+
+          if os.getenv("APP_ENV") != "training":
+              raise SystemExit("Set the repository variable PRACTICE_ENV to training.")
+          print("Application environment:", os.environ["APP_ENV"])
+
+          if not os.getenv("DEMO_TOKEN"):
+              raise SystemExit("Set the dummy repository secret PRACTICE_TOKEN.")
+          print("The dummy secret is available to this step.")
+
+      - name: Confirm the step environment has been cleared
+        shell: python
+        run: |
+          import os
+
+          if "DEMO_TOKEN" in os.environ or "APP_ENV" in os.environ:
+              raise SystemExit("Unexpected environment variables in the second step.")
+          print("Neither variable was passed to the second step.")

@@ -47,3 +47,17 @@ build the site without deploying. Only the generated dist folder is uploaded.
 After deployment, a smoke test requests the published HTML, JavaScript, clock
 and JSON. A failure marks the workflow as failed after publication. It does
 not roll back the site.
+
+## Practice secrets and variables
+
+In Settings → Secrets and variables → Actions, create the repository variable
+`PRACTICE_ENV` with value `training` and the repository secret `PRACTICE_TOKEN`
+with a dummy value that grants no access. Never use a real credential for this exercise.
+
+After the workflow is on main, open Actions → Practice secrets and variables →
+Run workflow. Inspect both steps. The first maps the two GitHub values to
+environment variables, prints the environment name and checks that the secret
+is present. The second confirms those variables were scoped to the first step.
+A different step could explicitly request the secret again.
+
+This workflow does not check out code, build the site or deploy to Pages.
