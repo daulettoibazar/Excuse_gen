@@ -11,7 +11,7 @@ excuses = [
 
 
 def get_excuse(ind: int) -> str:
-    if 0 <= ind < len(excuses):
+    if 0 <= ind <= len(excuses):
         return excuses[ind]
     return "No excuse found"
 
